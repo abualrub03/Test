@@ -232,3 +232,56 @@ while true; do
     # 11. Sync Server Metadata State back into Local History File Tracker
     jq --arg msg "$SERVER_RESPONSE" '.contents += [{"role": "model", "parts": [{"text": $msg}]}]' "$HISTORY_FILE" > "$TEMP_FILE" && mv "$TEMP_FILE" "$HISTORY_FILE"
 done
+
+
+
+
+
+
+
+
+"""
+yum install -y python3
+
+
+
+
+
+
+
+cat << 'EOF' > convert_to_txt.py
+import json
+import sys
+
+def convert_notebook(input_file):
+    # Change the output extension to .txt
+    output_file = input_file.replace('.ipynb', '.txt')
+    
+    with open(input_file, 'r', encoding='utf-8') as f:
+        notebook = json.load(f)
+        
+    with open(output_file, 'w', encoding='utf-8') as f:
+        for cell in notebook.get('cells', []):
+            # Extract both code and markdown text exactly as they are
+            for line in cell.get('source', []):
+                f.write(line)
+            # Add a couple of blank lines between cells for readability
+            f.write('\n\n')
+                
+    print(f"Success! Converted '{input_file}' to '{output_file}'")
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: python convert_to_txt.py <your_notebook.ipynb>")
+    else:
+        convert_notebook(sys.argv[1])
+EOF
+
+
+
+
+
+
+
+python3 convert_to_txt.py ASU_AI_Python.ipynb
+"""
